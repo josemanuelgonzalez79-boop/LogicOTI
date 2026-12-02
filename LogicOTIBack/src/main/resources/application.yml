@@ -62,6 +62,11 @@ cameras:
     response-timeout: ${NVR_RESPONSE_TIMEOUT:15s}
     max-search-hours: ${NVR_MAX_SEARCH_HOURS:24}
     max-results: ${NVR_MAX_RESULTS:100}
+    motion-sdk-enabled: ${CAMERA_MOTION_SDK_ENABLED:false}
+    motion-sdk-dll: ${CAMERA_MOTION_SDK_DLL:}
+    motion-sdk-script: ${CAMERA_MOTION_SDK_SCRIPT:}
+    motion-sdk-port: ${CAMERA_MOTION_SDK_PORT:8000}
+    motion-sdk-timeout: ${CAMERA_MOTION_SDK_TIMEOUT:65s}
     playback-enabled: ${CAMERA_HISTORY_PLAYBACK_ENABLED:false}
     media-mtx-control-url: ${MEDIAMTX_CONTROL_URL:}
     media-mtx-timeout: ${MEDIAMTX_CONTROL_TIMEOUT:5s}
@@ -122,3 +127,8 @@ security:
     challenge-max-attempts: ${TWO_FACTOR_CHALLENGE_MAX_ATTEMPTS:5}
     account-max-failures: ${TWO_FACTOR_ACCOUNT_MAX_FAILURES:10}
     account-lock-seconds: ${TWO_FACTOR_ACCOUNT_LOCK_SECONDS:900}
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.springframework.web.cors: TRACE

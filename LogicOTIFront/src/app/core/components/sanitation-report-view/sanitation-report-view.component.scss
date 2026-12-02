@@ -1,0 +1,1460 @@
+.report-overlay {
+  position: fixed;
+  inset: 0;
+  background: #f3f4f6;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.report-content {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0 20px 20px 20px;
+  box-sizing: border-box;
+}
+
+.report-header {
+  display: grid;
+  grid-template-columns: 140px 1fr 140px auto;
+  align-items: center;
+  padding: 14px 20px;
+  margin: 0 -20px 14px -20px;
+  background: #1f2d3d;
+  color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+
+  h2 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+  }
+}
+
+.header-brand {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.header-brand img {
+  max-height: 52px;
+  max-width: 145px;
+  object-fit: contain;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+
+.acciones {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.panel-interaccion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: -6px 0 2px 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.modo-opciones {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.modo-opciones label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
+  cursor: pointer;
+}
+
+.btn-reset {
+  border: none;
+  background: #1f2d3d;
+  color: white;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-reset:hover {
+  background: #111827;
+}
+
+/* ======================================================
+   MODO EXPORTACIÓN PDF
+   ====================================================== */
+
+.exportando-pdf {
+  width: 1200px;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  .no-pdf {
+    display: none !important;
+  }
+
+  .report-header {
+    grid-template-columns: 140px 1fr 140px;
+    padding: 10px 18px;
+    box-shadow: none;
+  }
+
+  .header-brand img {
+    max-height: 46px;
+    max-width: 130px;
+  }
+
+  .cabecera-grid {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .dato {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+
+  .bloque {
+    padding: 10px;
+  }
+
+  .bloque h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+
+  .chart-container {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .chart-container p-chart {
+    height: auto !important;
+    min-height: 300px;
+  }
+
+  .chart-container canvas {
+    height: auto !important;
+    max-width: 100% !important;
+  }
+}
+
+/* ======================================================
+   CABECERA
+   ====================================================== */
+
+.cabecera-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.dato {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 15px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.dato-tiempo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  line-height: 1.35;
+}
+
+.dato-agua {
+  grid-column: 1 / -1;
+}
+
+.fila-tiempo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.fila-tiempo span {
+  flex: 1 1 180px;
+  min-width: 160px;
+  white-space: normal;
+}
+
+/* ======================================================
+   CUERPO PRINCIPAL
+   ====================================================== */
+
+.reporte-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  width: 100%;
+}
+
+.columna-derecha {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+}
+
+.bloque {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+
+  h3 {
+    margin: 0 0 12px 0;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    color: #111827;
+  }
+}
+
+/* ======================================================
+   TABLAS GENERALES
+   ====================================================== */
+
+.tabla-pasos-wrapper {
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow-x: auto;
+}
+
+.tabla-pasos-wrapper table {
+  flex: 1 1 auto;
+  width: 100%;
+  box-sizing: border-box;
+  display: table;
+  table-layout: fixed;
+  overflow: visible;
+}
+
+.tabla-pasos {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  table-layout: fixed;
+  min-height: 180px;
+
+  th,
+  td {
+    border: 1px solid #cbd5e1;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background: #ffffff;
+  }
+
+  th {
+    background: #f3f4f6;
+    color: #111827;
+    font-weight: 700;
+  }
+
+  tbody tr:nth-child(even) {
+    background: #f9fafb;
+  }
+
+  tbody tr:hover {
+    background: #eef2f7;
+  }
+
+  td[colspan] {
+    text-align: center;
+    font-style: italic;
+    color: #6b7280;
+    padding: 24px 10px;
+  }
+}
+
+.tabla-etapas th:nth-child(1),
+.tabla-etapas td:nth-child(1) {
+  width: 50px;
+  text-align: center;
+}
+
+.tabla-etapas th:nth-child(2),
+.tabla-etapas td:nth-child(2) {
+  width: 70px;
+  text-align: center;
+}
+
+.tabla-etapas th:nth-child(3),
+.tabla-etapas td:nth-child(3) {
+  white-space: normal;
+  word-break: break-word;
+}
+
+.tabla-recuperada th:nth-child(1),
+.tabla-recuperada td:nth-child(1) {
+  width: 62%;
+  max-width: 62%;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  padding-right: 8px;
+  box-sizing: border-box;
+}
+
+.tabla-recuperada th:nth-child(2),
+.tabla-recuperada td:nth-child(2),
+.tabla-recuperada th:nth-child(3),
+.tabla-recuperada td:nth-child(3),
+.tabla-recuperada th:nth-child(4),
+.tabla-recuperada td:nth-child(4) {
+  width: 12.6%;
+  max-width: 12.6%;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-sizing: border-box;
+}
+
+.bloque-recuperada {
+  margin-top: 20px;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.tabla-recuperada-large-wrapper {
+  overflow-x: auto;
+}
+
+.tabla-recuperada-large {
+  width: 100%;
+  table-layout: auto;
+  border-collapse: collapse;
+}
+
+.tabla-recuperada-large th,
+.tabla-recuperada-large td {
+  border: 1px solid #cbd5e1;
+  padding: 8px 10px;
+  vertical-align: middle;
+}
+
+.tabla-recuperada-large th {
+  background: #f3f4f6;
+  font-weight: 700;
+}
+
+.tabla-recuperada-large td.num {
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ======================================================
+   BARRA DE PASOS
+   ====================================================== */
+
+.barra-pasos {
+  display: flex;
+  width: 100%;
+  height: 48px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #e5e7eb;
+  border: 1px solid #cbd5e1;
+}
+
+.paso {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  font-size: 12px;
+  color: white;
+  font-weight: 700;
+  border-right: 1px solid rgba(255, 255, 255, 0.8);
+  background: linear-gradient(135deg, #007ad9, #005fa3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.paso:hover {
+  filter: brightness(1.15);
+}
+
+.paso-activo {
+  background: linear-gradient(135deg, #2563eb, #1e3a8a) !important;
+  color: #ffffff !important;
+  border: 2px solid #000000;
+
+  box-shadow:
+    0 0 0 2px rgba(0, 0, 0, 0.6),
+    0 4px 10px rgba(0, 0, 0, 0.3);
+
+  transform: scaleY(1.06);
+  z-index: 2;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+/* ======================================================
+   GRÁFICAS DE LÍNEA
+   ====================================================== */
+
+.grafica {
+  overflow: hidden;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+
+  p-chart {
+    flex: 1;
+    min-height: 280px;
+    width: 100%;
+  }
+}
+
+::ng-deep .p-chart {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+::ng-deep .p-chart canvas {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+:host ::ng-deep canvas {
+  width: 100% !important;
+}
+
+.chart-container {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  position: relative;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.chart-container h3 {
+  text-align: center;
+  margin: 0 0 10px 0;
+  font-size: 16px;
+  color: #111827;
+}
+
+.chart-container p-chart {
+  display: block;
+  width: 100% !important;
+  min-height: 300px;
+}
+
+::ng-deep .chart-container canvas {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+/* ======================================================
+   BLOQUE FINAL OPTIMIZADO:
+   DONAS ARRIBA Y TABLA ABAJO
+   ====================================================== */
+
+.bloque-agua-layout {
+  margin-top: 20px;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  overflow: hidden;
+}
+
+/* Donas arriba, lado a lado */
+.agua-graficas-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+  margin-bottom: 16px;
+}
+
+/* Tabla abajo ocupando todo el ancho */
+.agua-tabla-section {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.agua-tabla-section h3 {
+  text-align: center;
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  color: #111827;
+}
+
+/* Tarjetas de dona */
+.grafica-agua-card.compacta {
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 8px 10px 10px 10px;
+  box-shadow: none;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.grafica-agua-card.compacta h3 {
+  font-size: 14px;
+  line-height: 1.2;
+  text-align: center;
+  margin: 0 0 6px 0;
+  min-height: auto;
+  display: block;
+}
+
+/* Leyenda compacta */
+.custom-legend.compacta {
+  width: 100%;
+  margin: 0 auto 6px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.custom-legend.compacta .legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #f9fafb;
+  border: 1px solid #d1d5db;
+  border-radius: 5px;
+  padding: 4px 6px;
+  font-size: 11px;
+  line-height: 1.15;
+  color: #111827;
+  text-align: center;
+  flex-wrap: wrap;
+}
+
+.legend-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex: 0 0 12px;
+}
+
+.color-recolectada {
+  background: #10b981;
+}
+
+.color-no-recolectada {
+  background: #ef4444;
+}
+
+.color-tratada-consumida {
+  background: #2563eb;
+}
+
+.color-recuperada-consumida {
+  background: #8b5cf6;
+}
+
+/* Donas grandes */
+.pie-chart-wrapper.compacta {
+  width: 280px;
+  height: 280px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.pie-chart-wrapper.compacta p-chart {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+}
+
+::ng-deep .pie-chart-wrapper.compacta .p-chart {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+}
+
+::ng-deep .pie-chart-wrapper.compacta canvas {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Tabla final compacta */
+.bloque-agua-layout .tabla-pasos-wrapper {
+  min-height: auto;
+  overflow-x: hidden;
+}
+
+.bloque-agua-layout .tabla-pasos {
+  font-size: 11px;
+  min-height: auto;
+  table-layout: fixed;
+}
+
+.bloque-agua-layout .tabla-pasos th,
+.bloque-agua-layout .tabla-pasos td {
+  padding: 5px 6px;
+  line-height: 1.15;
+  vertical-align: middle;
+}
+
+.bloque-agua-layout .tabla-recuperada-large {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.bloque-agua-layout .tabla-recuperada-large th {
+  font-size: 10.5px;
+  padding: 5px 6px;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.1;
+}
+
+.bloque-agua-layout .tabla-recuperada-large td {
+  font-size: 10.8px;
+  padding: 5px 6px;
+}
+
+/* Anchos de columnas */
+.bloque-agua-layout .tabla-recuperada-large th:nth-child(1),
+.bloque-agua-layout .tabla-recuperada-large td:nth-child(1) {
+  width: 40%;
+}
+
+.bloque-agua-layout .tabla-recuperada-large th:nth-child(2),
+.bloque-agua-layout .tabla-recuperada-large td:nth-child(2),
+.bloque-agua-layout .tabla-recuperada-large th:nth-child(3),
+.bloque-agua-layout .tabla-recuperada-large td:nth-child(3),
+.bloque-agua-layout .tabla-recuperada-large th:nth-child(4),
+.bloque-agua-layout .tabla-recuperada-large td:nth-child(4) {
+  width: 20%;
+  text-align: center;
+}
+
+/* Pantalla: permitimos descripciones legibles */
+.bloque-agua-layout .tabla-recuperada-large td:nth-child(1) {
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* ======================================================
+   AJUSTES ESPECÍFICOS PARA PDF
+   ====================================================== */
+
+.exportando-pdf .bloque-agua-layout {
+  margin-top: 10px;
+  padding: 8px;
+}
+
+.exportando-pdf .agua-graficas-section {
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.exportando-pdf .grafica-agua-card.compacta {
+  padding: 5px 6px 6px 6px;
+}
+
+.exportando-pdf .grafica-agua-card.compacta h3 {
+  font-size: 11.5px;
+  margin-bottom: 4px;
+  line-height: 1.1;
+}
+
+.exportando-pdf .custom-legend.compacta {
+  gap: 3px;
+  margin-bottom: 4px;
+}
+
+.exportando-pdf .custom-legend.compacta .legend-item {
+  font-size: 9px;
+  padding: 3px 4px;
+  line-height: 1.05;
+}
+
+.exportando-pdf .legend-color {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+}
+
+/* Tamaño PDF: aprovechando donas lado a lado */
+.exportando-pdf .pie-chart-wrapper.compacta {
+  width: 255px;
+  height: 255px;
+}
+
+.exportando-pdf .pie-chart-wrapper.compacta p-chart {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+}
+
+:host ::ng-deep .exportando-pdf .pie-chart-wrapper.compacta .p-chart {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+}
+
+:host ::ng-deep .exportando-pdf .pie-chart-wrapper.compacta canvas {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Tabla compacta para soportar hasta 16 filas */
+.exportando-pdf .agua-tabla-section h3 {
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.exportando-pdf .bloque-agua-layout .tabla-pasos {
+  font-size: 9px;
+}
+
+.exportando-pdf .bloque-agua-layout .tabla-pasos th,
+.exportando-pdf .bloque-agua-layout .tabla-pasos td {
+  padding: 2.8px 4px;
+  line-height: 1.0;
+}
+
+.exportando-pdf .bloque-agua-layout .tabla-recuperada-large th {
+  font-size: 8.5px;
+  padding: 2.8px 4px;
+  line-height: 1.0;
+}
+
+.exportando-pdf .bloque-agua-layout .tabla-recuperada-large td {
+  font-size: 8.8px;
+  padding: 2.8px 4px;
+  line-height: 1.0;
+}
+
+/* En PDF garantizamos que 16 filas no crezcan por texto largo */
+.exportando-pdf .bloque-agua-layout .tabla-recuperada-large td:nth-child(1) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.exportando-pdf .bloque-agua-layout .tabla-recuperada-large td:nth-child(2),
+.exportando-pdf .bloque-agua-layout .tabla-recuperada-large td:nth-child(3),
+.exportando-pdf .bloque-agua-layout .tabla-recuperada-large td:nth-child(4) {
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ======================================================
+   RESPONSIVE / PRINT
+   ====================================================== */
+
+@media print {
+  .no-pdf {
+    display: none !important;
+  }
+
+  .report-header {
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 1200px) {
+  .reporte-body {
+    grid-template-columns: 1fr;
+  }
+
+  .agua-graficas-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .report-header {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    align-items: center;
+    margin: 0 -12px 14px -12px;
+
+    h2 {
+      font-size: 22px;
+    }
+  }
+
+  .acciones {
+    justify-content: center;
+  }
+
+  .cabecera-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .report-content {
+    padding: 0 12px 12px 12px;
+  }
+
+  .bloque h3 {
+    font-size: 18px;
+  }
+
+  .tabla-pasos {
+    font-size: 13px;
+  }
+
+  .panel-interaccion {
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  .modo-opciones {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .btn-reset {
+    width: 100%;
+  }
+
+  .agua-graficas-section {
+    grid-template-columns: 1fr;
+  }
+
+  .pie-chart-wrapper.compacta {
+    width: 220px;
+    height: 220px;
+  }
+
+  .custom-legend.compacta .legend-item {
+    font-size: 11px;
+  }
+}
+
+/* ================================================================
+   NUEVA PORTADA + EJECUCIÓN DE CIP
+   Inspirada en la referencia del cliente, responsive y apta para PDF.
+   ================================================================ */
+
+/* Permite las tres fechas del encabezado principal sin desbordamiento. */
+.dato-tiempo .fila-tiempo {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.dato-tiempo .fila-tiempo span {
+  flex: initial;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.bloque-ejecucion-layout {
+  margin-top: 20px;
+  padding: 22px 24px 18px;
+  overflow: visible;
+  background: #ffffff;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* Marca y título: cabecera principal del bloque CIP. */
+.cip-portada {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 15px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.cip-identidad {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.cip-logo-femsa {
+  display: block;
+  flex: 0 0 auto;
+  width: 134px;
+  max-height: 72px;
+  object-fit: contain;
+}
+
+.cip-empresa {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  color: #16263b;
+}
+
+.cip-empresa strong {
+  font-size: clamp(18px, 1.7vw, 27px);
+  font-weight: 800;
+  letter-spacing: -.5px;
+  line-height: 1.2;
+}
+
+.cip-empresa span {
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cip-reporte-nombre {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.cip-reporte-nombre small {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.cip-reporte-nombre strong {
+  color: #14243b;
+  font-size: clamp(20px, 1.8vw, 29px);
+  font-weight: 800;
+  letter-spacing: .7px;
+}
+
+/* Fichas de datos de CIP: dos columnas como la referencia. */
+.cip-resumen {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.cip-resumen-grupo {
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #fbfcfe;
+  overflow: hidden;
+}
+
+.cip-resumen-dato {
+  display: grid;
+  grid-template-columns: minmax(165px, .7fr) minmax(0, 1.3fr);
+  align-items: center;
+  column-gap: 12px;
+  padding: 10px 15px;
+  min-height: 42px;
+}
+
+.cip-resumen-dato + .cip-resumen-dato {
+  border-top: 1px solid #e2e8f0;
+}
+
+.cip-resumen-dato .cip-campo {
+  color: #475569;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .25px;
+}
+
+.cip-resumen-dato strong {
+  color: #111827;
+  font-size: 13px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.cip-titulo-tabla {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 9px;
+  padding: 0 0 8px;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.bloque-ejecucion-layout .titulo-ejecucion-cip {
+  margin: 0;
+  color: #17304b;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  text-align: left;
+}
+
+.cip-titulo-tabla > span {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.tabla-ejecucion-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #d7dfe9;
+  border-radius: 8px;
+}
+
+.tabla-ejecucion-cip {
+  width: 100%;
+  min-width: 1020px;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  color: #162335;
+}
+
+.tabla-ejecucion-cip th,
+.tabla-ejecucion-cip td {
+  padding: 9px 10px;
+  line-height: 1.35;
+  vertical-align: middle;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.tabla-ejecucion-cip thead th {
+  background: #e9f0f9;
+  color: #193654;
+  font-weight: 800;
+  text-align: center;
+  white-space: normal;
+  border-bottom: 2px solid #9eb5d0;
+}
+
+/* Suman 100 %. */
+.tabla-ejecucion-cip th:nth-child(1) { width: 32%; }
+.tabla-ejecucion-cip th:nth-child(2) { width: 18%; }
+.tabla-ejecucion-cip th:nth-child(3) { width: 18%; }
+.tabla-ejecucion-cip th:nth-child(4) { width: 10%; }
+.tabla-ejecucion-cip th:nth-child(5) { width: 11%; }
+.tabla-ejecucion-cip th:nth-child(6) { width: 11%; }
+
+.tabla-ejecucion-cip td.descripcion {
+  font-weight: 500;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.tabla-ejecucion-cip .numero-paso {
+  font-weight: 800;
+  color: #1e5d9c;
+  margin-right: 4px;
+}
+
+.tabla-ejecucion-cip td.fecha,
+.tabla-ejecucion-cip td.duracion,
+.tabla-ejecucion-cip td.agua {
+  text-align: center;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabla-ejecucion-cip td.agua {
+  text-align: right;
+  padding-right: 14px;
+}
+
+.tabla-ejecucion-cip tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.tabla-ejecucion-cip tbody tr:hover {
+  background: #edf5ff;
+}
+
+.tabla-ejecucion-cip .dato-no-desglosado {
+  color: #94a3b8;
+  text-align: center;
+}
+
+.tabla-ejecucion-cip .tabla-vacia {
+  padding: 18px;
+  text-align: center;
+  color: #64748b;
+}
+
+.tabla-ejecucion-cip tfoot td {
+  background: #e8f0fc;
+  border-top: 2px solid #94b1d5;
+  border-bottom: none;
+  font-weight: 800;
+}
+
+.tabla-ejecucion-cip tfoot .texto-total {
+  text-align: right;
+  letter-spacing: .4px;
+}
+
+.tabla-ejecucion-cip tfoot .total-valor {
+  color: #124577;
+}
+
+.cip-nota {
+  margin: 9px 0 0;
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.cip-nota code {
+  font: inherit;
+  font-weight: 700;
+}
+
+/* PDF: capturado a ancho fijo de 1200 px por exportarPDF(). */
+.exportando-pdf .bloque-ejecucion-layout {
+  margin-top: 12px;
+  padding: 12px 15px;
+}
+
+.exportando-pdf .cip-portada {
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.exportando-pdf .cip-logo-femsa {
+  width: 115px;
+  max-height: 62px;
+}
+
+.exportando-pdf .cip-empresa strong,
+.exportando-pdf .cip-reporte-nombre strong {
+  font-size: 20px;
+}
+
+.exportando-pdf .cip-resumen {
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.exportando-pdf .cip-resumen-dato {
+  padding: 6px 10px;
+  min-height: 30px;
+}
+
+.exportando-pdf .cip-resumen-dato .cip-campo {
+  font-size: 10px;
+}
+
+.exportando-pdf .cip-resumen-dato strong {
+  font-size: 11px;
+}
+
+.exportando-pdf .tabla-ejecucion-cip {
+  min-width: 0;
+  font-size: 10px;
+}
+
+.exportando-pdf .tabla-ejecucion-cip th,
+.exportando-pdf .tabla-ejecucion-cip td {
+  padding: 5px 6px;
+  line-height: 1.15;
+}
+
+.exportando-pdf .tabla-ejecucion-cip td.agua {
+  padding-right: 7px;
+}
+
+.exportando-pdf .cip-nota {
+  font-size: 9px;
+}
+
+@media (max-width: 1100px) {
+  .cip-resumen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .dato-tiempo .fila-tiempo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cip-portada {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cip-reporte-nombre {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .cip-logo-femsa {
+    width: 110px;
+  }
+
+  .cip-empresa strong {
+    font-size: 20px;
+  }
+
+  .cip-resumen-dato {
+    grid-template-columns: minmax(110px, .7fr) minmax(0, 1.3fr);
+    padding: 8px 10px;
+  }
+
+  .cip-titulo-tabla {
+    flex-direction: column;
+    gap: 3px;
+  }
+}
+
+/* ==================================================================
+   GRÁFICA GENERAL COMBINADA — PRIMER BLOQUE DEL REPORTE
+   Las casillas solo controlan las series de esta gráfica.
+   ================================================================== */
+.chart-container-combined {
+  padding: 18px 18px 12px;
+  border: 1px solid #cad5e4;
+  background: #ffffff;
+}
+
+.combined-chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.combined-chart-header > div {
+  flex: 1;
+  min-width: 220px;
+}
+
+.chart-container-combined .combined-chart-header h3 {
+  text-align: left;
+  color: #17304b;
+  font-weight: 800;
+  font-size: 20px;
+  margin: 0;
+}
+
+.combined-subtitle {
+  margin: 5px 0 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.combined-count {
+  white-space: nowrap;
+  color: #1e5a96;
+  background: #eff6ff;
+  border: 1px solid #bfd5f2;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.selector-series {
+  background: #f8fafc;
+  border: 1px solid #d7e2ee;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+
+.selector-series-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.btn-mini {
+  cursor: pointer;
+  border: 1px solid #1d4ed8;
+  border-radius: 7px;
+  padding: 6px 12px;
+  background: #1d4ed8;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.btn-mini:hover { background: #1e40af; }
+
+.btn-mini-light {
+  border-color: #94a3b8;
+  color: #334155;
+  background: #ffffff;
+}
+
+.btn-mini-light:hover { background: #e2e8f0; }
+
+.selector-series-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.selector-series-item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+  border: 1px solid #dde5ef;
+  border-radius: 7px;
+  background: white;
+  padding: 9px 10px;
+  cursor: pointer;
+  line-height: 1.25;
+  font-size: 12px;
+  color: #1f2937;
+}
+
+.selector-series-item:hover {
+  border-color: #93c5fd;
+  background: #f0f7ff;
+}
+
+.selector-series-item input[type='checkbox'] {
+  flex: 0 0 auto;
+  cursor: pointer;
+  accent-color: #2563eb;
+  margin: 0;
+}
+
+.selector-color {
+  display: block;
+  width: 15px;
+  height: 15px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 4px;
+  flex: 0 0 15px;
+}
+
+.selector-series-item span:last-child {
+  overflow-wrap: anywhere;
+}
+
+.combined-empty {
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+  margin: 12px 0;
+}
+
+/* Tamaño de la gráfica combinado: la altura la controla el Input [height]
+   de p-chart (440px pantalla / 420px PDF), que ajusta su div interno.
+   NO fijar aquí un alto independiente para evitar que el canvas lo desborde. */
+.chart-container-combined {
+  overflow: visible;
+}
+
+.combined-chart-canvas {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+  position: relative;
+  padding: 0;
+}
+
+.chart-container-combined .combined-chart-canvas p-chart,
+:host ::ng-deep .chart-container-combined .combined-chart-canvas .p-chart {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+}
+
+/* El elemento div que PrimeNG crea dentro de <p-chart> toma la altura del
+   Input [height]. Chart.js mide ese div y reserva espacio para el eje X. */
+:host ::ng-deep .chart-container-combined .combined-chart-canvas p-chart > div {
+  display: block;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 0;
+  overflow: visible;
+}
+
+:host ::ng-deep .chart-container-combined .combined-chart-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+
+/* El selector no aparece en el PDF; se conserva la gráfica filtrada. */
+.exportando-pdf .chart-container-combined {
+  padding: 10px;
+}
+
+.exportando-pdf .combined-chart-canvas {
+  height: auto;
+  min-height: 0;
+}
+
+@media (max-width: 1150px) {
+  .selector-series-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 650px) {
+  .selector-series-grid { grid-template-columns: 1fr; }
+  .combined-chart-canvas { height: auto; min-height: 0; }
+  .chart-container-combined { padding: 12px 9px; }
+}
