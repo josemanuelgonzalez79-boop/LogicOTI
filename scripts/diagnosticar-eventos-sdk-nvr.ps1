@@ -15,7 +15,7 @@ param(
     [Parameter(Mandatory = $true)]
     [datetime]$End,
 
-    [string]$NvrHost = '192.168.5.18',
+    [string]$NvrHost = '192.168.40.18',
 
     [ValidateRange(1, 65535)]
     [int]$Port = 8000,

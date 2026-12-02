@@ -22,6 +22,11 @@ public class CorsConfig {
 
         CorsConfiguration configuration = new CorsConfiguration();
 
+        System.out.println(
+    "CORS - Orígenes permitidos: "
+    + appProperties.getAllowedOrigins()
+);
+
         // Los orígenes se obtienen de application.yml y .env.
         configuration.setAllowedOrigins(
                 appProperties.getAllowedOrigins()

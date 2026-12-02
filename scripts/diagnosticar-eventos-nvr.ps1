@@ -13,7 +13,7 @@ param(
     [Parameter(Mandatory = $true)]
     [datetime]$End,
 
-    [string]$NvrUrl = 'http://192.168.5.18',
+    [string]$NvrUrl = 'http://192.168.40.18',
 
     # Prueba opcional de búsqueda VCA. No modifica la configuración del NVR.
     [switch]$SmartSearch,

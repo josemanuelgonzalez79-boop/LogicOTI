@@ -127,3 +127,8 @@ security:
     challenge-max-attempts: ${TWO_FACTOR_CHALLENGE_MAX_ATTEMPTS:5}
     account-max-failures: ${TWO_FACTOR_ACCOUNT_MAX_FAILURES:10}
     account-lock-seconds: ${TWO_FACTOR_ACCOUNT_LOCK_SECONDS:900}
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.springframework.web.cors: TRACE

@@ -1,0 +1,326 @@
+@if (visible) {
+  <div class="report-overlay">
+
+    <div class="report-content" #reportePDF [class.exportando-pdf]="exportandoPDF">
+
+      <div class="report-header">
+
+        <div class="header-brand">
+          <img src="assets/LOGO-ICAP.png" alt="ICAP">
+        </div>
+
+        <h2>Reporte del proceso de lavado {{ header?.id }}</h2>
+
+        <div class="header-brand">
+          <img src="assets/LOGO_FEMSA.png" alt="FEMSA">
+        </div>
+
+        <div class="acciones no-pdf">
+          <button pButton label="Exportar PDF" (click)="exportarPDF()"></button>
+          <button pButton icon="pi pi-times" class="p-button-danger" (click)="cerrar()"></button>
+        </div>
+
+      </div>
+
+      <div class="cabecera-grid">
+
+        <div class="dato">
+          <b>Estación:</b> {{ header?.station }}
+        </div>
+
+        <div class="dato">
+          <b>Cliente:</b> Coca-Cola Grupo FEMSA, planta Coatepec
+        </div>
+
+        <div class="dato">
+          <b>Circuito:</b> {{ header?.objectName }}
+        </div>
+
+        <div class="dato">
+          <b>Receta:</b> {{ header?.recipeName }}
+        </div>
+
+        <div class="dato">
+          <b>Usuario:</b> {{ header?.userName }}
+        </div>
+
+        <div class="dato dato-tiempo">
+          <div class="fila-tiempo">
+            <span>
+              <b>Inicio:</b> {{ formatearFecha(header?.startTime) }}
+            </span>
+
+            <span>
+              <b>Fin:</b> {{ formatearFecha(header?.finishTime) }}
+            </span>
+
+            <span>
+              <b>Duración:</b>
+              {{ calcularDuracion(header?.startTime, header?.finishTime) }}
+            </span>
+          </div>
+        </div>
+
+        <div class="dato dato-agua">
+          <div class="fila-tiempo">
+            <span>
+              <b>Agua Tratada Consumida:</b> {{ header?.waterAccum }}
+            </span>
+
+            <span>
+              <b>Agua Recuperada Consumida:</b> {{ header?.recoveredWaterSent }}
+            </span>
+
+            <span>
+              <b>Agua Recuperada Recolectada:</b> {{ header?.returnWater }}
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="reporte-body">
+
+        <div class="columna-derecha">
+
+          <div class="bloque">
+            <h3>Etapas del proceso</h3>
+
+            <div class="barra-pasos">
+              @for (paso of getPasosNormalizados(); track paso.step) {
+                <button
+                  type="button"
+                  class="paso"
+                  [class.paso-activo]="etapaSeleccionada?.step == paso.step"
+                  [style.flex]="paso.proporcion"
+                  [title]="'Etapa ' + paso.step + ' - ' + paso.descripcion + ' (' + formatearDuracion(paso.duracionSegundos) + ')'"
+                  (click)="seleccionarEtapa(paso)">
+                  <span>{{ paso.step }}</span>
+                </button>
+              }
+            </div>
+          </div>
+
+          <div class="panel-interaccion no-pdf">
+            <div class="modo-opciones">
+
+              <label>
+                <input
+                  type="radio"
+                  name="modoGrafica"
+                  [checked]="modoGrafica === 'zoom'"
+                  (change)="cambiarModo('zoom')">
+                Modo Zoom
+              </label>
+
+              <label>
+                <input
+                  type="radio"
+                  name="modoGrafica"
+                  [checked]="modoGrafica === 'seleccion'"
+                  (change)="cambiarModo('seleccion')">
+                Modo Selección
+              </label>
+
+            </div>
+
+            <button type="button" class="btn-reset" (click)="resetInteraccion()">
+              Reset
+            </button>
+          </div>
+
+          <!-- Gráfica general primero; controles independientes de selección de series. -->
+          <section class="chart-container chart-container-combined" aria-label="Gráfica general de saneamiento">
+            <div class="combined-chart-header">
+              <div>
+                <h3>Gráfica general del proceso</h3>
+                <p class="combined-subtitle">Temperatura · Química · Flujo · Niveles de tanques</p>
+              </div>
+              <span class="combined-count no-pdf">{{ numeroSeriesGeneralesSeleccionadas }} series visibles</span>
+            </div>
+
+            <div class="selector-series no-pdf">
+              <div class="selector-series-actions">
+                <button type="button" class="btn-mini" (click)="seleccionarTodasLasSeriesGenerales()">Seleccionar todas</button>
+                <button type="button" class="btn-mini btn-mini-light" (click)="limpiarSeriesGenerales()">Limpiar</button>
+              </div>
+              <div class="selector-series-grid">
+                @for (serie of getSeriesGeneralesDisponibles(); track serie.key) {
+                  <label class="selector-series-item">
+                    <input type="checkbox"
+                           [checked]="selectedCombinedSeries[serie.key]"
+                           (change)="toggleSerieGeneral(serie.key)" />
+                    <span class="selector-color" [style.background]="serie.color"></span>
+                    <span>{{ serie.label }}</span>
+                  </label>
+                }
+              </div>
+            </div>
+
+            @if (numeroSeriesGeneralesSeleccionadas === 0) {
+              <p class="combined-empty no-pdf">Selecciona al menos una variable para visualizar su gráfica.</p>
+            }
+
+            <!-- PrimeNG Chart 17 requiere altura explícita en el CONTENEDOR INTERNO
+                 del canvas. El input height aplica esa altura al div interno. -->
+            <div class="combined-chart-canvas">
+              <p-chart type="line"
+                       [height]="exportandoPDF ? '420px' : '440px'"
+                       [data]="chartGeneral"
+                       [options]="chartGeneralOptions"
+                       [plugins]="chartPlugins">
+              </p-chart>
+            </div>
+          </section>
+
+          <div class="chart-container large">
+            <h3>Temperatura</h3>
+
+            <p-chart
+              type="line"
+              [data]="chartTemperatura"
+              [options]="chartOptions"
+              [plugins]="chartPlugins">
+            </p-chart>
+          </div>
+
+          <div class="chart-container">
+            <h3>{{ tituloGraficaQuimica }}</h3>
+
+            <p-chart
+              type="line"
+              [data]="chartConcentracion"
+              [options]="chartOptions"
+              [plugins]="chartPlugins">
+            </p-chart>
+          </div>
+
+          <div class="chart-container">
+            <h3>Flujo</h3>
+
+            <p-chart
+              type="line"
+              [data]="chartFlujo"
+              [options]="chartOptions"
+              [plugins]="chartPlugins">
+            </p-chart>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Ejecución de CIP: conserva clase bloque-agua-layout para el paginado PDF -->
+      <section class="bloque bloque-agua-layout bloque-ejecucion-layout" aria-label="Ejecución de CIP">
+
+        <!-- Encabezado de la sección: referencia visual de Coca-Cola FEMSA -->
+        <div class="cip-portada">
+          <div class="cip-identidad">
+            <img class="cip-logo-femsa" src="assets/LOGO_FEMSA.png" alt="Coca-Cola FEMSA" />
+            <div class="cip-empresa">
+              <strong>Coca-Cola FEMSA</strong>
+              <span>Planta Coatepec</span>
+            </div>
+          </div>
+          <div class="cip-reporte-nombre">
+            <small>INFORME DE PROCESO</small>
+            <strong>REPORTE DE CIP</strong>
+          </div>
+        </div>
+
+        <div class="cip-resumen">
+          <div class="cip-resumen-grupo">
+            <div class="cip-resumen-dato">
+              <span class="cip-campo">LOTE / REFERENCIA</span>
+              <strong>{{ header?.startTime ? (header.startTime | date:'yyyyMMdd HHmmss') : 'N/A' }}</strong>
+            </div>
+            <div class="cip-resumen-dato">
+              <span class="cip-campo">CIRCUITO DE CIP</span>
+              <strong>{{ header?.objectName || 'N/A' }}</strong>
+            </div>
+            <div class="cip-resumen-dato">
+              <span class="cip-campo">TIPO DE CIP</span>
+              <strong>{{ header?.recipeName || 'N/A' }}</strong>
+            </div>
+          </div>
+
+          <div class="cip-resumen-grupo">
+            <div class="cip-resumen-dato">
+              <span class="cip-campo">INICIO</span>
+              <strong>{{ header?.startTime ? (header.startTime | date:'dd/MM/yyyy HH:mm:ss') : 'N/A' }}</strong>
+            </div>
+            <div class="cip-resumen-dato">
+              <span class="cip-campo">TERMINACIÓN</span>
+              <strong>{{ header?.finishTime ? (header.finishTime | date:'dd/MM/yyyy HH:mm:ss') : 'N/A' }}</strong>
+            </div>
+            <div class="cip-resumen-dato">
+              <span class="cip-campo">TOTAL AGUA TRATADA [Lts]</span>
+              <strong>{{ header?.waterAccum != null ? (header.waterAccum | number:'1.2-2') : 'N/A' }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="cip-titulo-tabla">
+          <h3 class="titulo-ejecucion-cip">EJECUCIÓN DE CIP</h3>
+          <span>Detalle de etapas ejecutadas</span>
+        </div>
+
+        <div class="tabla-ejecucion-wrapper">
+          <table class="tabla-ejecucion-cip">
+            <thead>
+              <tr>
+                <th scope="col">PASO</th>
+                <th scope="col">INICIO</th>
+                <th scope="col">TERMINACIÓN</th>
+                <th scope="col">DURACIÓN</th>
+                <th scope="col">AGUA TRATADA [Lts]</th>
+                <th scope="col">AGUA RECUPERADA [Lts]</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (paso of steps; track paso.step) {
+                <tr>
+                  <td class="descripcion">
+                    <span class="numero-paso">{{ paso.step }}.</span>
+                    {{ paso.descripcion }}
+                  </td>
+                  <td class="fecha">{{ paso.inicio ? (paso.inicio | date:'dd/MM/yyyy HH:mm:ss') : 'N/A' }}</td>
+                  <td class="fecha">{{ paso.terminacion ? (paso.terminacion | date:'dd/MM/yyyy HH:mm:ss') : 'N/A' }}</td>
+                  <td class="duracion">{{ paso.duracionHms ?? 'N/A' }}</td>
+                  <td class="agua">{{ paso.aguaTratada != null ? (paso.aguaTratada | number:'1.2-2') : 'N/A' }}</td>
+                  <!-- recovered_water_sent solo existe como total del proceso. -->
+                  <td class="agua dato-no-desglosado" title="cleaning_waters.recovered_water_sent es un total del proceso; no está desglosado por etapa.">—</td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="6" class="tabla-vacia">No hay etapas registradas para este proceso.</td>
+                </tr>
+              }
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="4" class="texto-total">TOTAL DEL PROCESO</td>
+                <td class="agua total-valor">
+                  {{ header?.waterAccum != null ? (header.waterAccum | number:'1.2-2') : 'N/A' }}
+                </td>
+                <td class="agua total-valor">
+                  {{ waters?.recoveredWaterSent != null
+                    ? (waters.recoveredWaterSent | number:'1.2-2')
+                    : (header?.recoveredWaterSent != null
+                      ? (header.recoveredWaterSent | number:'1.2-2')
+                      : 'N/A') }}
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <p class="cip-nota">
+          El agua recuperada se presenta como total del proceso porque
+          <code>cleaning_waters.recovered_water_sent</code> no tiene desglose por etapa.
+        </p>
+      </section>
+
+    </div>
+
+  </div>
+}
